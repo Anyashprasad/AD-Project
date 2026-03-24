@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .result-box {
+            background-color: #e8f8f5;
+            border: 2px solid #2ecc71;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .details-table th, .details-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .details-table th {
+            background-color: #f2f2f2;
+            font-weight: 600;
+        }
+        .details-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        .btn-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .note {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #8d6e63;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Prediction Result</h1>
+        </div>
+        
+        <div class="result-box">
+            Predicted House Price: {{ prediction }}
+        </div>
+        
+        <h2 style="color: #2c3e50; margin-bottom: 15px;">Input Details</h2>
+        
+        <table class="details-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Value</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(features|length) %}
+                {% set feature = features[i] %}
+                {% set value = inputs[i] %}
+                <tr>
+                    <td><strong>{{ feature }}</strong></td>
+                    <td>{{ "%.3f"|format(value) }}</td>
+                    <td>
+                        {% if feature == 'CRIM' %}Per capita crime rate
+                        {% elif feature == 'ZN' %}Residential land zoned
+                        {% elif feature == 'INDUS' %}Non-retail business acres
+                        {% elif feature == 'CHAS' %}Charles River proximity
+                        {% elif feature == 'NOX' %}Nitric oxides concentration
+                        {% elif feature == 'RM' %}Average rooms per dwelling
+                        {% elif feature == 'AGE' %}Pre-1940 units proportion
+                        {% elif feature == 'DIS' %}Distance to employment centers
+                        {% elif feature == 'RAD' %}Radial highway accessibility
+                        {% elif feature == 'TAX' %}Property tax rate
+                        {% elif feature == 'PTRATIO' %}Pupil-teacher ratio
+                        {% elif feature == 'B' %}Population diversity index
+                        {% elif feature == 'LSTAT' %}Lower status population %
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="note">
+            <strong>Note:</strong> This prediction is based on the Boston Housing dataset and should be used for educational purposes only.
+            Actual house prices may vary based on current market conditions and additional factors not included in this model.
+        </div>
+        
+        <div class="btn-container">
+            <a href="/" class="btn">Make Another Prediction</a>
+        </div>
+    </div>
+</body>
+</html>
